@@ -1,0 +1,178 @@
+digraph MVC {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=22, labelloc=t, nodesep=0.35, ranksep=0.75, compound=true, pad=0.4,
+         label=<<B>INVENTSOFT — Arquitectura MVC con Programación Orientada a Objetos</B>>];
+  node  [fontname="Helvetica", fontsize=11, shape=plain];
+  edge  [fontname="Helvetica", fontsize=10];
+
+  /* ============ VISTA ============ */
+  subgraph cluster_vista {
+    label=<<B>VISTA (View)</B> — carpeta public/>; labeljust=l; style="rounded,filled"; fillcolor="#eef7f4"; color="#2e8b6e"; fontsize=14;
+    paginas [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white">
+        <TR><TD BGCOLOR="#cfeadf"><B>Páginas HTML</B></TD></TR>
+        <TR><TD ALIGN="LEFT">index.html (landing)<BR ALIGN="LEFT"/>login · recuperar · restablecer<BR ALIGN="LEFT"/>dashboard · inventario (CRUD materiales)<BR ALIGN="LEFT"/>entradas (kárdex) · stock · alertas<BR ALIGN="LEFT"/>pedidos · reportes · usuarios · niveles<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>];
+    jsapp [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white">
+        <TR><TD BGCOLOR="#cfeadf"><B>js/app.js</B></TD></TR>
+        <TR><TD ALIGN="LEFT">dibuja tablas y formularios<BR ALIGN="LEFT"/>eventos del CRUD<BR ALIGN="LEFT"/>valida datos en pantalla<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>];
+    jsapi [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white">
+        <TR><TD BGCOLOR="#cfeadf"><B>js/servidor.js</B> (cliente API)</TD></TR>
+        <TR><TD ALIGN="LEFT">llamar(metodo, ruta, datos)<BR ALIGN="LEFT"/>guarda el JWT en sessionStorage<BR ALIGN="LEFT"/>envía Authorization: Bearer<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>];
+    paginas -> jsapp [arrowhead=none, style=dashed];
+    jsapp -> jsapi [label=" usa"];
+  }
+
+  /* ============ CONTROLADOR ============ */
+  subgraph cluster_ctrl {
+    label=<<B>CONTROLADOR (Controller)</B> — routes/ · middleware/ · controllers/>; labeljust=l; style="rounded,filled"; fillcolor="#eef2fb"; color="#3b5bb5"; fontsize=14;
+    rutas [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white">
+        <TR><TD BGCOLOR="#cfd9f5"><B>routes/</B> (Express Router)</TD></TR>
+        <TR><TD ALIGN="LEFT">POST /api/login · /recuperar · /restablecer<BR ALIGN="LEFT"/>GET|POST|PUT|DELETE /api/materiales<BR ALIGN="LEFT"/>GET|POST /api/movimientos<BR ALIGN="LEFT"/>GET|POST|PUT /api/pedidos<BR ALIGN="LEFT"/>GET|POST|PUT|DELETE /api/usuarios<BR ALIGN="LEFT"/>GET /api/categorias · /unidades · /alertas<BR ALIGN="LEFT"/>GET|POST|PUT|DELETE /api/proveedores<BR ALIGN="LEFT"/>GET /api/reportes/categorias · /auditoria<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>];
+    mw [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white">
+        <TR><TD BGCOLOR="#cfd9f5"><B>middleware/auth.js</B></TD></TR>
+        <TR><TD ALIGN="LEFT">verificarToken(req, res, next)  «JWT»<BR ALIGN="LEFT"/>permitir(...roles)  «Administrador, Operario»<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>];
+    c_auth [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+        <TR><TD BGCOLOR="#cfd9f5"><B>authController</B></TD></TR>
+        <TR><TD ALIGN="LEFT">login()<BR ALIGN="LEFT"/>recuperar()<BR ALIGN="LEFT"/>restablecer()<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>];
+    c_mat [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+        <TR><TD BGCOLOR="#cfd9f5"><B>materialController</B></TD></TR>
+        <TR><TD ALIGN="LEFT">listar()  crear()<BR ALIGN="LEFT"/>actualizar()  eliminar()<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>];
+    c_mov [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+        <TR><TD BGCOLOR="#cfd9f5"><B>movimientoController</B></TD></TR>
+        <TR><TD ALIGN="LEFT">listar()<BR ALIGN="LEFT"/>registrar()<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>];
+    c_ped [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+        <TR><TD BGCOLOR="#cfd9f5"><B>pedidoController</B></TD></TR>
+        <TR><TD ALIGN="LEFT">listar()  crear()<BR ALIGN="LEFT"/>cambiarEstado()<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>];
+    c_usr [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+        <TR><TD BGCOLOR="#cfd9f5"><B>usuarioController</B></TD></TR>
+        <TR><TD ALIGN="LEFT">listar()  crear()<BR ALIGN="LEFT"/>actualizar()  eliminar()<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>];
+    c_cat [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+        <TR><TD BGCOLOR="#cfd9f5"><B>catalogoController</B></TD></TR>
+        <TR><TD ALIGN="LEFT">categorias()  unidades()<BR ALIGN="LEFT"/>proveedores() + CRUD<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>];
+    c_con [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+        <TR><TD BGCOLOR="#cfd9f5"><B>consultaController</B></TD></TR>
+        <TR><TD ALIGN="LEFT">alertas()<BR ALIGN="LEFT"/>resumenCategorias()<BR ALIGN="LEFT"/>auditoria()<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>];
+    mailer [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white" STYLE="ROUNDED">
+        <TR><TD BGCOLOR="#e6e6e6"><B>config/mailer.js</B></TD></TR>
+        <TR><TD ALIGN="LEFT">enviar(para, asunto, html)<BR ALIGN="LEFT"/>Nodemailer · SMTP<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>];
+    rutas -> mw [arrowhead=none, style=dashed];
+    {rank=same; c_auth; c_mat; c_mov; c_ped; c_usr; c_cat; c_con; mailer}
+  }
+
+  /* ============ MODELO ============ */
+  subgraph cluster_modelo {
+    label=<<B>MODELO (Model)</B> — models/  (clases POO con herencia)>; labeljust=l; style="rounded,filled"; fillcolor="#f6effa"; color="#7a3fa0"; fontsize=14;
+    base [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+        <TR><TD BGCOLOR="#e3d0f0"><B>ModeloBase</B><BR/><I>(clase padre)</I></TD></TR>
+        <TR><TD ALIGN="LEFT" BORDER="1" SIDES="T"># tabla : String<BR ALIGN="LEFT"/># clave : String<BR ALIGN="LEFT"/># orden : String<BR ALIGN="LEFT"/></TD></TR>
+        <TR><TD ALIGN="LEFT" BORDER="1" SIDES="T">+ todos() : Lista  «static»<BR ALIGN="LEFT"/>+ buscar(valor)  «static»<BR ALIGN="LEFT"/>+ eliminar(valor)  «static»<BR ALIGN="LEFT"/>+ errores() : Lista<BR ALIGN="LEFT"/>+ validar()<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>];
+    mat [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+        <TR><TD BGCOLOR="#e3d0f0"><B>Material</B></TD></TR>
+        <TR><TD ALIGN="LEFT" BORDER="1" SIDES="T">- cod : String  «PK»<BR ALIGN="LEFT"/>- nombre : String<BR ALIGN="LEFT"/>- categoria_id : int  «FK»<BR ALIGN="LEFT"/>- unidad_id : int  «FK»<BR ALIGN="LEFT"/>- stock : int<BR ALIGN="LEFT"/>- min : int<BR ALIGN="LEFT"/></TD></TR>
+        <TR><TD ALIGN="LEFT" BORDER="1" SIDES="T">+ crear()<BR ALIGN="LEFT"/>+ actualizar()<BR ALIGN="LEFT"/>+ eliminar(cod)  «override»<BR ALIGN="LEFT"/>+ errores()  «override»<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>];
+    mov [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+        <TR><TD BGCOLOR="#e3d0f0"><B>Movimiento</B></TD></TR>
+        <TR><TD ALIGN="LEFT" BORDER="1" SIDES="T">- id : int  «PK»<BR ALIGN="LEFT"/>- fecha : Date<BR ALIGN="LEFT"/>- cod : String  «FK»<BR ALIGN="LEFT"/>- tipo : Entrada | Salida<BR ALIGN="LEFT"/>- cant : int<BR ALIGN="LEFT"/>- usuario_id : int  «FK»<BR ALIGN="LEFT"/>- resp : String<BR ALIGN="LEFT"/>- ref : String<BR ALIGN="LEFT"/></TD></TR>
+        <TR><TD ALIGN="LEFT" BORDER="1" SIDES="T">+ registrar()  «transacción»<BR ALIGN="LEFT"/>+ errores()  «override»<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>];
+    ped [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+        <TR><TD BGCOLOR="#e3d0f0"><B>Pedido</B></TD></TR>
+        <TR><TD ALIGN="LEFT" BORDER="1" SIDES="T">- id : int  «PK»<BR ALIGN="LEFT"/>- fecha : Date<BR ALIGN="LEFT"/>- proveedor_id : int  «FK»<BR ALIGN="LEFT"/>- cod : String  «FK»<BR ALIGN="LEFT"/>- cant : int<BR ALIGN="LEFT"/>- urg : Alta | Media | Baja<BR ALIGN="LEFT"/>- estado : String<BR ALIGN="LEFT"/>- usuario_id : int  «FK»<BR ALIGN="LEFT"/></TD></TR>
+        <TR><TD ALIGN="LEFT" BORDER="1" SIDES="T">+ crear()<BR ALIGN="LEFT"/>+ cambiarEstado(id, estado)<BR ALIGN="LEFT"/>+ errores()  «override»<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>];
+    usr [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+        <TR><TD BGCOLOR="#e3d0f0"><B>Usuario</B></TD></TR>
+        <TR><TD ALIGN="LEFT" BORDER="1" SIDES="T">- id : int  «PK»<BR ALIGN="LEFT"/>- nombre : String<BR ALIGN="LEFT"/>- correo : String  «único»<BR ALIGN="LEFT"/>- password_hash : String  «bcrypt»<BR ALIGN="LEFT"/>- rol_id : int  «FK roles»<BR ALIGN="LEFT"/>- activo : boolean<BR ALIGN="LEFT"/>- ultimo_acceso : DateTime<BR ALIGN="LEFT"/></TD></TR>
+        <TR><TD ALIGN="LEFT" BORDER="1" SIDES="T">+ porCorreo(correo)  «static»<BR ALIGN="LEFT"/>+ verificarPassword(clave)<BR ALIGN="LEFT"/>+ crear(clave)<BR ALIGN="LEFT"/>+ cambiarRol() · cambiarActivo()<BR ALIGN="LEFT"/>+ cambiarPassword()<BR ALIGN="LEFT"/>+ toJSON()  «sin hash»<BR ALIGN="LEFT"/>+ errores()  «override»<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>];
+    cat [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+        <TR><TD BGCOLOR="#e3d0f0"><B>Catalogo</B><BR/><I>(clase padre de listas)</I></TD></TR>
+        <TR><TD ALIGN="LEFT" BORDER="1" SIDES="T">- id : int  «PK»<BR ALIGN="LEFT"/>- nombre : String  «único»<BR ALIGN="LEFT"/></TD></TR>
+        <TR><TD ALIGN="LEFT" BORDER="1" SIDES="T">+ idPorNombre(nombre)  «static»<BR ALIGN="LEFT"/>+ eliminar(id)  «override»<BR ALIGN="LEFT"/>+ errores()  «override»<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>];
+    hijas [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+        <TR><TD BGCOLOR="#e3d0f0"><B>Categoria · Unidad · Proveedor</B></TD></TR>
+        <TR><TD ALIGN="LEFT" BORDER="1" SIDES="T">Categoria → tabla categorias<BR ALIGN="LEFT"/>Unidad → tabla unidades<BR ALIGN="LEFT"/>Proveedor → tabla proveedores<BR ALIGN="LEFT"/>   + contacto, telefono, correo, activo<BR ALIGN="LEFT"/>   + crear() · actualizar()<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>];
+    aud [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="white">
+        <TR><TD BGCOLOR="#e3d0f0"><B>Auditoria</B></TD></TR>
+        <TR><TD ALIGN="LEFT" BORDER="1" SIDES="T">- id : int  «PK»<BR ALIGN="LEFT"/>- usuario_id : int  «FK»<BR ALIGN="LEFT"/>- accion · entidad · registro<BR ALIGN="LEFT"/>- detalle : String<BR ALIGN="LEFT"/>- fecha : DateTime<BR ALIGN="LEFT"/></TD></TR>
+        <TR><TD ALIGN="LEFT" BORDER="1" SIDES="T">+ registrar()  «static»<BR ALIGN="LEFT"/>+ todos()  «override»<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>];
+    {rank=same; mat; mov; ped; usr}
+    {rank=same; cat; aud; base}
+    mat -> base [arrowhead=empty, label=" hereda"];
+    mov -> base [arrowhead=empty];
+    ped -> base [arrowhead=empty];
+    usr -> base [arrowhead=empty];
+    cat -> base [arrowhead=empty];
+    aud -> base [arrowhead=empty];
+    hijas -> cat [arrowhead=empty, label=" hereda"];
+    mov -> mat [label=" * ─ 1\n pertenece a", arrowhead=vee, style=solid, constraint=false];
+    ped -> mat [label=" * ─ 1\n pide", arrowhead=vee, style=solid, constraint=false];
+  }
+
+  /* ============ PERSISTENCIA ============ */
+  subgraph cluster_bd {
+    label=<<B>PERSISTENCIA</B> — config/db.js + MySQL / MariaDB>; labeljust=l; style="rounded,filled"; fillcolor="#fff6e6"; color="#c98a12"; fontsize=14;
+    pool [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white">
+        <TR><TD BGCOLOR="#f7e2b5"><B>config/db.js</B></TD></TR>
+        <TR><TD ALIGN="LEFT">pool de conexiones (mysql2)<BR ALIGN="LEFT"/>consultas parametrizadas (?)<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>];
+    bd [label=<
+      <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="white">
+        <TR><TD BGCOLOR="#f7e2b5"><B>Base de datos inventsoft</B></TD></TR>
+        <TR><TD ALIGN="LEFT">9 tablas: roles · usuarios · categorias · unidades<BR ALIGN="LEFT"/>proveedores · materiales · movimientos<BR ALIGN="LEFT"/>pedidos · auditoria<BR ALIGN="LEFT"/>5 vistas: v_materiales · v_alertas · v_kardex<BR ALIGN="LEFT"/>v_pedidos · v_resumen_categorias<BR ALIGN="LEFT"/>script: database/inventsoft.sql<BR ALIGN="LEFT"/></TD></TR>
+      </TABLE>>];
+    pool -> bd [label=" SQL"];
+  }
+
+  /* ============ FLUJO ENTRE CAPAS ============ */
+  jsapi -> rutas [lhead=cluster_ctrl, label=" HTTP / JSON (fetch)\n + JWT en la cabecera", penwidth=2, color="#2e8b6e", fontcolor="#2e8b6e"];
+  rutas -> c_auth [label=" delega"]; rutas -> c_mat; rutas -> c_mov; rutas -> c_ped; rutas -> c_usr; rutas -> c_cat; rutas -> c_con;
+  mw -> rutas [style=dashed, label=" protege", constraint=false];
+  c_auth -> mailer [label=" correo con JWT\n (15 min)", style=dashed];
+  c_auth -> usr [label=" usa", color="#7a3fa0"];
+  c_mat -> mat [label=" usa", color="#7a3fa0"];
+  c_mov -> mov [label=" usa", color="#7a3fa0"];
+  c_ped -> ped [label=" usa", color="#7a3fa0"];
+  c_usr -> usr [label=" usa", color="#7a3fa0"];
+  c_cat -> hijas [label=" usa", color="#7a3fa0"];
+  c_con -> aud [label=" usa", color="#7a3fa0"];
+  base -> pool [label=" consultas SQL", penwidth=2, color="#c98a12", fontcolor="#c98a12", ltail=cluster_modelo, lhead=cluster_bd];
+}

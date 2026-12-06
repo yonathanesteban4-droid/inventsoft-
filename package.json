@@ -1,0 +1,22 @@
+{
+  "name": "inventsoft",
+  "version": "3.0.0",
+  "description": "InventSoft - control de inventario del taller (Node.js + Express + MySQL, arquitectura MVC)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "crear-admin": "node scripts/crear-admin.js",
+    "test": "node poo/pruebas.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.11.0",
+    "nodemailer": "^6.9.15"
+  }
+}
